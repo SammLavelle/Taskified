@@ -15,7 +15,9 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Route as rootRoute } from './routes/__root'
 import { Route as TestImport } from './routes/test'
 import { Route as RegisterImport } from './routes/register'
+import { Route as QuickRegisterImport } from './routes/quickRegister'
 import { Route as QuickListImport } from './routes/quickList'
+import { Route as LoginImport } from './routes/login'
 import { Route as RegisterPersonalInfoImport } from './routes/register/personalInfo'
 import { Route as RegisterDisplaySettingsImport } from './routes/register/displaySettings'
 import { Route as RegisterContractImport } from './routes/register/contract'
@@ -39,9 +41,21 @@ const RegisterRoute = RegisterImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const QuickRegisterRoute = QuickRegisterImport.update({
+  id: '/quickRegister',
+  path: '/quickRegister',
+  getParentRoute: () => rootRoute,
+} as any)
+
 const QuickListRoute = QuickListImport.update({
   id: '/quickList',
   path: '/quickList',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const LoginRoute = LoginImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -87,11 +101,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexLazyImport
       parentRoute: typeof rootRoute
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginImport
+      parentRoute: typeof rootRoute
+    }
     '/quickList': {
       id: '/quickList'
       path: '/quickList'
       fullPath: '/quickList'
       preLoaderRoute: typeof QuickListImport
+      parentRoute: typeof rootRoute
+    }
+    '/quickRegister': {
+      id: '/quickRegister'
+      path: '/quickRegister'
+      fullPath: '/quickRegister'
+      preLoaderRoute: typeof QuickRegisterImport
       parentRoute: typeof rootRoute
     }
     '/register': {
@@ -161,7 +189,9 @@ const RegisterRouteWithChildren = RegisterRoute._addFileChildren(
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
+  '/login': typeof LoginRoute
   '/quickList': typeof QuickListRoute
+  '/quickRegister': typeof QuickRegisterRoute
   '/register': typeof RegisterRouteWithChildren
   '/test': typeof TestRoute
   '/register/communicationPreferences': typeof RegisterCommunicationPreferencesRoute
@@ -172,7 +202,9 @@ export interface FileRoutesByFullPath {
 
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
+  '/login': typeof LoginRoute
   '/quickList': typeof QuickListRoute
+  '/quickRegister': typeof QuickRegisterRoute
   '/register': typeof RegisterRouteWithChildren
   '/test': typeof TestRoute
   '/register/communicationPreferences': typeof RegisterCommunicationPreferencesRoute
@@ -184,7 +216,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexLazyRoute
+  '/login': typeof LoginRoute
   '/quickList': typeof QuickListRoute
+  '/quickRegister': typeof QuickRegisterRoute
   '/register': typeof RegisterRouteWithChildren
   '/test': typeof TestRoute
   '/register/communicationPreferences': typeof RegisterCommunicationPreferencesRoute
@@ -197,7 +231,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/login'
     | '/quickList'
+    | '/quickRegister'
     | '/register'
     | '/test'
     | '/register/communicationPreferences'
@@ -207,7 +243,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/login'
     | '/quickList'
+    | '/quickRegister'
     | '/register'
     | '/test'
     | '/register/communicationPreferences'
@@ -217,7 +255,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/login'
     | '/quickList'
+    | '/quickRegister'
     | '/register'
     | '/test'
     | '/register/communicationPreferences'
@@ -229,14 +269,18 @@ export interface FileRouteTypes {
 
 export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
+  LoginRoute: typeof LoginRoute
   QuickListRoute: typeof QuickListRoute
+  QuickRegisterRoute: typeof QuickRegisterRoute
   RegisterRoute: typeof RegisterRouteWithChildren
   TestRoute: typeof TestRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
+  LoginRoute: LoginRoute,
   QuickListRoute: QuickListRoute,
+  QuickRegisterRoute: QuickRegisterRoute,
   RegisterRoute: RegisterRouteWithChildren,
   TestRoute: TestRoute,
 }
@@ -252,7 +296,9 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
+        "/login",
         "/quickList",
+        "/quickRegister",
         "/register",
         "/test"
       ]
@@ -260,8 +306,14 @@ export const routeTree = rootRoute
     "/": {
       "filePath": "index.lazy.tsx"
     },
+    "/login": {
+      "filePath": "login.tsx"
+    },
     "/quickList": {
       "filePath": "quickList.tsx"
+    },
+    "/quickRegister": {
+      "filePath": "quickRegister.tsx"
     },
     "/register": {
       "filePath": "register.tsx",

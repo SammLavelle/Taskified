@@ -9,8 +9,9 @@ const Welcome = () => {
 			</div>
 			<div className="col-span-12">
 				<LinkPanelWrapper>
-					<LinkPanel to="#" disabled title="Sign in" />
-					<LinkPanel to="register" title="Register" />
+					<LinkPanel to="login" title="Login" />
+					<LinkPanel to="quickRegister" title="Quick register" />
+					<LinkPanel to="egister" title="Register" disabled />
 					<LinkPanel to="quickList" title="Quick start" />
 				</LinkPanelWrapper>
 			</div>
