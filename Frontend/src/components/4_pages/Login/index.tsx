@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useLoginForm } from "../../../hooks/useLoginForm";
 import { Button } from "../../1_elements/Button";
 import Input from "../../1_elements/Input";
@@ -28,6 +29,9 @@ const LoginPage = () => {
 					/>
 					<Button type="submit">Login</Button>
 				</form>
+				<Link className="mt-8 inline-block" to="/forgotPassword">
+					Forgot password?
+				</Link>
 			</Panel>
 		</div>
 	);

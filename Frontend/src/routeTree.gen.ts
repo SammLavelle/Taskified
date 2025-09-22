@@ -18,6 +18,7 @@ import { Route as RegisterImport } from './routes/register'
 import { Route as QuickRegisterImport } from './routes/quickRegister'
 import { Route as QuickListImport } from './routes/quickList'
 import { Route as LoginImport } from './routes/login'
+import { Route as ForgotPasswordImport } from './routes/forgotPassword'
 import { Route as RegisterPersonalInfoImport } from './routes/register/personalInfo'
 import { Route as RegisterDisplaySettingsImport } from './routes/register/displaySettings'
 import { Route as RegisterContractImport } from './routes/register/contract'
@@ -56,6 +57,12 @@ const QuickListRoute = QuickListImport.update({
 const LoginRoute = LoginImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const ForgotPasswordRoute = ForgotPasswordImport.update({
+  id: '/forgotPassword',
+  path: '/forgotPassword',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -99,6 +106,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexLazyImport
+      parentRoute: typeof rootRoute
+    }
+    '/forgotPassword': {
+      id: '/forgotPassword'
+      path: '/forgotPassword'
+      fullPath: '/forgotPassword'
+      preLoaderRoute: typeof ForgotPasswordImport
       parentRoute: typeof rootRoute
     }
     '/login': {
@@ -189,6 +203,7 @@ const RegisterRouteWithChildren = RegisterRoute._addFileChildren(
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexLazyRoute
+  '/forgotPassword': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/quickList': typeof QuickListRoute
   '/quickRegister': typeof QuickRegisterRoute
@@ -202,6 +217,7 @@ export interface FileRoutesByFullPath {
 
 export interface FileRoutesByTo {
   '/': typeof IndexLazyRoute
+  '/forgotPassword': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/quickList': typeof QuickListRoute
   '/quickRegister': typeof QuickRegisterRoute
@@ -216,6 +232,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexLazyRoute
+  '/forgotPassword': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/quickList': typeof QuickListRoute
   '/quickRegister': typeof QuickRegisterRoute
@@ -231,6 +248,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/forgotPassword'
     | '/login'
     | '/quickList'
     | '/quickRegister'
@@ -243,6 +261,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/forgotPassword'
     | '/login'
     | '/quickList'
     | '/quickRegister'
@@ -255,6 +274,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/forgotPassword'
     | '/login'
     | '/quickList'
     | '/quickRegister'
@@ -269,6 +289,7 @@ export interface FileRouteTypes {
 
 export interface RootRouteChildren {
   IndexLazyRoute: typeof IndexLazyRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   QuickListRoute: typeof QuickListRoute
   QuickRegisterRoute: typeof QuickRegisterRoute
@@ -278,6 +299,7 @@ export interface RootRouteChildren {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexLazyRoute: IndexLazyRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   QuickListRoute: QuickListRoute,
   QuickRegisterRoute: QuickRegisterRoute,
@@ -296,6 +318,7 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
+        "/forgotPassword",
         "/login",
         "/quickList",
         "/quickRegister",
@@ -305,6 +328,9 @@ export const routeTree = rootRoute
     },
     "/": {
       "filePath": "index.lazy.tsx"
+    },
+    "/forgotPassword": {
+      "filePath": "forgotPassword.tsx"
     },
     "/login": {
       "filePath": "login.tsx"

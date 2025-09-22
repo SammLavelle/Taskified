@@ -1,10 +1,9 @@
-using System.Text;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 using UserService;
+using UserService.Options;
+using UserService.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,12 +27,29 @@ builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<IdentityUser>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.SignIn.RequireConfirmedEmail = true;
+    options.Password.RequiredLength = 8;
+});
+
+builder.Services.Configure<MailtrapOptions>(
+    builder.Configuration.GetSection("Mailtrap"));
+
+builder.Services.AddTransient<IEmailSender, EmailSender>();
+
 var app = builder.Build();
 
-app.MapIdentityApi<IdentityUser>();
+app.MapPost("/logout", async (SignInManager<IdentityUser> signInManager) =>
+{
+    await signInManager.SignOutAsync().ConfigureAwait(false);
+}).RequireAuthorization(); // So that only authorized users can use this endpoint
 
 app.UseCors();
-
 app.UseHttpsRedirection();
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapIdentityApi<IdentityUser>();
 
 app.Run();
