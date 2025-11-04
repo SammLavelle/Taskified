@@ -24,7 +24,7 @@ const QuickRegisterPage = () => {
 						label="Password"
 						name="password"
 						required
-						type="password"
+						type="text"
 					/>
 					<Button type="submit">Register</Button>
 				</form>

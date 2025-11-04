@@ -8,303 +8,382 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { createFileRoute } from '@tanstack/react-router'
-
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
-import { Route as TestImport } from './routes/test'
-import { Route as RegisterImport } from './routes/register'
-import { Route as QuickRegisterImport } from './routes/quickRegister'
-import { Route as QuickListImport } from './routes/quickList'
-import { Route as LoginImport } from './routes/login'
-import { Route as ForgotPasswordImport } from './routes/forgotPassword'
-import { Route as RegisterPersonalInfoImport } from './routes/register/personalInfo'
-import { Route as RegisterDisplaySettingsImport } from './routes/register/displaySettings'
-import { Route as RegisterContractImport } from './routes/register/contract'
-import { Route as RegisterCommunicationPreferencesImport } from './routes/register/communicationPreferences'
-
-// Create Virtual Routes
-
-const IndexLazyImport = createFileRoute('/')()
+import { Route as UnauthRouteImport } from './routes/_unauth/route'
+import { Route as AuthRouteImport } from './routes/_auth/route'
+import { Route as UnauthRegisterImport } from './routes/_unauth/register'
+import { Route as UnauthQuickRegisterImport } from './routes/_unauth/quickRegister'
+import { Route as UnauthQuickListImport } from './routes/_unauth/quickList'
+import { Route as UnauthLoginImport } from './routes/_unauth/login'
+import { Route as UnauthForgotPasswordImport } from './routes/_unauth/forgotPassword'
+import { Route as UnauthWelcomeImport } from './routes/_unauth/Welcome'
+import { Route as AuthTasksImport } from './routes/_auth/tasks'
+import { Route as AuthAccountImport } from './routes/_auth/account'
+import { Route as UnauthRegisterPersonalInfoImport } from './routes/_unauth/register/personalInfo'
+import { Route as UnauthRegisterDisplaySettingsImport } from './routes/_unauth/register/displaySettings'
+import { Route as UnauthRegisterContractImport } from './routes/_unauth/register/contract'
+import { Route as UnauthRegisterCommunicationPreferencesImport } from './routes/_unauth/register/communicationPreferences'
 
 // Create/Update Routes
 
-const TestRoute = TestImport.update({
-  id: '/test',
-  path: '/test',
+const UnauthRouteRoute = UnauthRouteImport.update({
+  id: '/_unauth',
   getParentRoute: () => rootRoute,
 } as any)
 
-const RegisterRoute = RegisterImport.update({
+const AuthRouteRoute = AuthRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const UnauthRegisterRoute = UnauthRegisterImport.update({
   id: '/register',
   path: '/register',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => UnauthRouteRoute,
 } as any)
 
-const QuickRegisterRoute = QuickRegisterImport.update({
+const UnauthQuickRegisterRoute = UnauthQuickRegisterImport.update({
   id: '/quickRegister',
   path: '/quickRegister',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => UnauthRouteRoute,
 } as any)
 
-const QuickListRoute = QuickListImport.update({
+const UnauthQuickListRoute = UnauthQuickListImport.update({
   id: '/quickList',
   path: '/quickList',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => UnauthRouteRoute,
 } as any)
 
-const LoginRoute = LoginImport.update({
+const UnauthLoginRoute = UnauthLoginImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => UnauthRouteRoute,
 } as any)
 
-const ForgotPasswordRoute = ForgotPasswordImport.update({
+const UnauthForgotPasswordRoute = UnauthForgotPasswordImport.update({
   id: '/forgotPassword',
   path: '/forgotPassword',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => UnauthRouteRoute,
 } as any)
 
-const IndexLazyRoute = IndexLazyImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRoute,
-} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
-
-const RegisterPersonalInfoRoute = RegisterPersonalInfoImport.update({
-  id: '/personalInfo',
-  path: '/personalInfo',
-  getParentRoute: () => RegisterRoute,
+const UnauthWelcomeRoute = UnauthWelcomeImport.update({
+  id: '/Welcome',
+  path: '/Welcome',
+  getParentRoute: () => UnauthRouteRoute,
 } as any)
 
-const RegisterDisplaySettingsRoute = RegisterDisplaySettingsImport.update({
-  id: '/displaySettings',
-  path: '/displaySettings',
-  getParentRoute: () => RegisterRoute,
+const AuthTasksRoute = AuthTasksImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => AuthRouteRoute,
 } as any)
 
-const RegisterContractRoute = RegisterContractImport.update({
+const AuthAccountRoute = AuthAccountImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+
+const UnauthRegisterPersonalInfoRoute = UnauthRegisterPersonalInfoImport.update(
+  {
+    id: '/personalInfo',
+    path: '/personalInfo',
+    getParentRoute: () => UnauthRegisterRoute,
+  } as any,
+)
+
+const UnauthRegisterDisplaySettingsRoute =
+  UnauthRegisterDisplaySettingsImport.update({
+    id: '/displaySettings',
+    path: '/displaySettings',
+    getParentRoute: () => UnauthRegisterRoute,
+  } as any)
+
+const UnauthRegisterContractRoute = UnauthRegisterContractImport.update({
   id: '/contract',
   path: '/contract',
-  getParentRoute: () => RegisterRoute,
+  getParentRoute: () => UnauthRegisterRoute,
 } as any)
 
-const RegisterCommunicationPreferencesRoute =
-  RegisterCommunicationPreferencesImport.update({
+const UnauthRegisterCommunicationPreferencesRoute =
+  UnauthRegisterCommunicationPreferencesImport.update({
     id: '/communicationPreferences',
     path: '/communicationPreferences',
-    getParentRoute: () => RegisterRoute,
+    getParentRoute: () => UnauthRegisterRoute,
   } as any)
 
 // Populate the FileRoutesByPath interface
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexLazyImport
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRoute
     }
-    '/forgotPassword': {
-      id: '/forgotPassword'
+    '/_unauth': {
+      id: '/_unauth'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof UnauthRouteImport
+      parentRoute: typeof rootRoute
+    }
+    '/_auth/account': {
+      id: '/_auth/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthAccountImport
+      parentRoute: typeof AuthRouteImport
+    }
+    '/_auth/tasks': {
+      id: '/_auth/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof AuthTasksImport
+      parentRoute: typeof AuthRouteImport
+    }
+    '/_unauth/Welcome': {
+      id: '/_unauth/Welcome'
+      path: '/Welcome'
+      fullPath: '/Welcome'
+      preLoaderRoute: typeof UnauthWelcomeImport
+      parentRoute: typeof UnauthRouteImport
+    }
+    '/_unauth/forgotPassword': {
+      id: '/_unauth/forgotPassword'
       path: '/forgotPassword'
       fullPath: '/forgotPassword'
-      preLoaderRoute: typeof ForgotPasswordImport
-      parentRoute: typeof rootRoute
+      preLoaderRoute: typeof UnauthForgotPasswordImport
+      parentRoute: typeof UnauthRouteImport
     }
-    '/login': {
-      id: '/login'
+    '/_unauth/login': {
+      id: '/_unauth/login'
       path: '/login'
       fullPath: '/login'
-      preLoaderRoute: typeof LoginImport
-      parentRoute: typeof rootRoute
+      preLoaderRoute: typeof UnauthLoginImport
+      parentRoute: typeof UnauthRouteImport
     }
-    '/quickList': {
-      id: '/quickList'
+    '/_unauth/quickList': {
+      id: '/_unauth/quickList'
       path: '/quickList'
       fullPath: '/quickList'
-      preLoaderRoute: typeof QuickListImport
-      parentRoute: typeof rootRoute
+      preLoaderRoute: typeof UnauthQuickListImport
+      parentRoute: typeof UnauthRouteImport
     }
-    '/quickRegister': {
-      id: '/quickRegister'
+    '/_unauth/quickRegister': {
+      id: '/_unauth/quickRegister'
       path: '/quickRegister'
       fullPath: '/quickRegister'
-      preLoaderRoute: typeof QuickRegisterImport
-      parentRoute: typeof rootRoute
+      preLoaderRoute: typeof UnauthQuickRegisterImport
+      parentRoute: typeof UnauthRouteImport
     }
-    '/register': {
-      id: '/register'
+    '/_unauth/register': {
+      id: '/_unauth/register'
       path: '/register'
       fullPath: '/register'
-      preLoaderRoute: typeof RegisterImport
-      parentRoute: typeof rootRoute
+      preLoaderRoute: typeof UnauthRegisterImport
+      parentRoute: typeof UnauthRouteImport
     }
-    '/test': {
-      id: '/test'
-      path: '/test'
-      fullPath: '/test'
-      preLoaderRoute: typeof TestImport
-      parentRoute: typeof rootRoute
-    }
-    '/register/communicationPreferences': {
-      id: '/register/communicationPreferences'
+    '/_unauth/register/communicationPreferences': {
+      id: '/_unauth/register/communicationPreferences'
       path: '/communicationPreferences'
       fullPath: '/register/communicationPreferences'
-      preLoaderRoute: typeof RegisterCommunicationPreferencesImport
-      parentRoute: typeof RegisterImport
+      preLoaderRoute: typeof UnauthRegisterCommunicationPreferencesImport
+      parentRoute: typeof UnauthRegisterImport
     }
-    '/register/contract': {
-      id: '/register/contract'
+    '/_unauth/register/contract': {
+      id: '/_unauth/register/contract'
       path: '/contract'
       fullPath: '/register/contract'
-      preLoaderRoute: typeof RegisterContractImport
-      parentRoute: typeof RegisterImport
+      preLoaderRoute: typeof UnauthRegisterContractImport
+      parentRoute: typeof UnauthRegisterImport
     }
-    '/register/displaySettings': {
-      id: '/register/displaySettings'
+    '/_unauth/register/displaySettings': {
+      id: '/_unauth/register/displaySettings'
       path: '/displaySettings'
       fullPath: '/register/displaySettings'
-      preLoaderRoute: typeof RegisterDisplaySettingsImport
-      parentRoute: typeof RegisterImport
+      preLoaderRoute: typeof UnauthRegisterDisplaySettingsImport
+      parentRoute: typeof UnauthRegisterImport
     }
-    '/register/personalInfo': {
-      id: '/register/personalInfo'
+    '/_unauth/register/personalInfo': {
+      id: '/_unauth/register/personalInfo'
       path: '/personalInfo'
       fullPath: '/register/personalInfo'
-      preLoaderRoute: typeof RegisterPersonalInfoImport
-      parentRoute: typeof RegisterImport
+      preLoaderRoute: typeof UnauthRegisterPersonalInfoImport
+      parentRoute: typeof UnauthRegisterImport
     }
   }
 }
 
 // Create and export the route tree
 
-interface RegisterRouteChildren {
-  RegisterCommunicationPreferencesRoute: typeof RegisterCommunicationPreferencesRoute
-  RegisterContractRoute: typeof RegisterContractRoute
-  RegisterDisplaySettingsRoute: typeof RegisterDisplaySettingsRoute
-  RegisterPersonalInfoRoute: typeof RegisterPersonalInfoRoute
+interface AuthRouteRouteChildren {
+  AuthAccountRoute: typeof AuthAccountRoute
+  AuthTasksRoute: typeof AuthTasksRoute
 }
 
-const RegisterRouteChildren: RegisterRouteChildren = {
-  RegisterCommunicationPreferencesRoute: RegisterCommunicationPreferencesRoute,
-  RegisterContractRoute: RegisterContractRoute,
-  RegisterDisplaySettingsRoute: RegisterDisplaySettingsRoute,
-  RegisterPersonalInfoRoute: RegisterPersonalInfoRoute,
+const AuthRouteRouteChildren: AuthRouteRouteChildren = {
+  AuthAccountRoute: AuthAccountRoute,
+  AuthTasksRoute: AuthTasksRoute,
 }
 
-const RegisterRouteWithChildren = RegisterRoute._addFileChildren(
-  RegisterRouteChildren,
+const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
+  AuthRouteRouteChildren,
+)
+
+interface UnauthRegisterRouteChildren {
+  UnauthRegisterCommunicationPreferencesRoute: typeof UnauthRegisterCommunicationPreferencesRoute
+  UnauthRegisterContractRoute: typeof UnauthRegisterContractRoute
+  UnauthRegisterDisplaySettingsRoute: typeof UnauthRegisterDisplaySettingsRoute
+  UnauthRegisterPersonalInfoRoute: typeof UnauthRegisterPersonalInfoRoute
+}
+
+const UnauthRegisterRouteChildren: UnauthRegisterRouteChildren = {
+  UnauthRegisterCommunicationPreferencesRoute:
+    UnauthRegisterCommunicationPreferencesRoute,
+  UnauthRegisterContractRoute: UnauthRegisterContractRoute,
+  UnauthRegisterDisplaySettingsRoute: UnauthRegisterDisplaySettingsRoute,
+  UnauthRegisterPersonalInfoRoute: UnauthRegisterPersonalInfoRoute,
+}
+
+const UnauthRegisterRouteWithChildren = UnauthRegisterRoute._addFileChildren(
+  UnauthRegisterRouteChildren,
+)
+
+interface UnauthRouteRouteChildren {
+  UnauthWelcomeRoute: typeof UnauthWelcomeRoute
+  UnauthForgotPasswordRoute: typeof UnauthForgotPasswordRoute
+  UnauthLoginRoute: typeof UnauthLoginRoute
+  UnauthQuickListRoute: typeof UnauthQuickListRoute
+  UnauthQuickRegisterRoute: typeof UnauthQuickRegisterRoute
+  UnauthRegisterRoute: typeof UnauthRegisterRouteWithChildren
+}
+
+const UnauthRouteRouteChildren: UnauthRouteRouteChildren = {
+  UnauthWelcomeRoute: UnauthWelcomeRoute,
+  UnauthForgotPasswordRoute: UnauthForgotPasswordRoute,
+  UnauthLoginRoute: UnauthLoginRoute,
+  UnauthQuickListRoute: UnauthQuickListRoute,
+  UnauthQuickRegisterRoute: UnauthQuickRegisterRoute,
+  UnauthRegisterRoute: UnauthRegisterRouteWithChildren,
+}
+
+const UnauthRouteRouteWithChildren = UnauthRouteRoute._addFileChildren(
+  UnauthRouteRouteChildren,
 )
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexLazyRoute
-  '/forgotPassword': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
-  '/quickList': typeof QuickListRoute
-  '/quickRegister': typeof QuickRegisterRoute
-  '/register': typeof RegisterRouteWithChildren
-  '/test': typeof TestRoute
-  '/register/communicationPreferences': typeof RegisterCommunicationPreferencesRoute
-  '/register/contract': typeof RegisterContractRoute
-  '/register/displaySettings': typeof RegisterDisplaySettingsRoute
-  '/register/personalInfo': typeof RegisterPersonalInfoRoute
+  '': typeof UnauthRouteRouteWithChildren
+  '/account': typeof AuthAccountRoute
+  '/tasks': typeof AuthTasksRoute
+  '/Welcome': typeof UnauthWelcomeRoute
+  '/forgotPassword': typeof UnauthForgotPasswordRoute
+  '/login': typeof UnauthLoginRoute
+  '/quickList': typeof UnauthQuickListRoute
+  '/quickRegister': typeof UnauthQuickRegisterRoute
+  '/register': typeof UnauthRegisterRouteWithChildren
+  '/register/communicationPreferences': typeof UnauthRegisterCommunicationPreferencesRoute
+  '/register/contract': typeof UnauthRegisterContractRoute
+  '/register/displaySettings': typeof UnauthRegisterDisplaySettingsRoute
+  '/register/personalInfo': typeof UnauthRegisterPersonalInfoRoute
 }
 
 export interface FileRoutesByTo {
-  '/': typeof IndexLazyRoute
-  '/forgotPassword': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
-  '/quickList': typeof QuickListRoute
-  '/quickRegister': typeof QuickRegisterRoute
-  '/register': typeof RegisterRouteWithChildren
-  '/test': typeof TestRoute
-  '/register/communicationPreferences': typeof RegisterCommunicationPreferencesRoute
-  '/register/contract': typeof RegisterContractRoute
-  '/register/displaySettings': typeof RegisterDisplaySettingsRoute
-  '/register/personalInfo': typeof RegisterPersonalInfoRoute
+  '': typeof UnauthRouteRouteWithChildren
+  '/account': typeof AuthAccountRoute
+  '/tasks': typeof AuthTasksRoute
+  '/Welcome': typeof UnauthWelcomeRoute
+  '/forgotPassword': typeof UnauthForgotPasswordRoute
+  '/login': typeof UnauthLoginRoute
+  '/quickList': typeof UnauthQuickListRoute
+  '/quickRegister': typeof UnauthQuickRegisterRoute
+  '/register': typeof UnauthRegisterRouteWithChildren
+  '/register/communicationPreferences': typeof UnauthRegisterCommunicationPreferencesRoute
+  '/register/contract': typeof UnauthRegisterContractRoute
+  '/register/displaySettings': typeof UnauthRegisterDisplaySettingsRoute
+  '/register/personalInfo': typeof UnauthRegisterPersonalInfoRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
-  '/': typeof IndexLazyRoute
-  '/forgotPassword': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
-  '/quickList': typeof QuickListRoute
-  '/quickRegister': typeof QuickRegisterRoute
-  '/register': typeof RegisterRouteWithChildren
-  '/test': typeof TestRoute
-  '/register/communicationPreferences': typeof RegisterCommunicationPreferencesRoute
-  '/register/contract': typeof RegisterContractRoute
-  '/register/displaySettings': typeof RegisterDisplaySettingsRoute
-  '/register/personalInfo': typeof RegisterPersonalInfoRoute
+  '/_auth': typeof AuthRouteRouteWithChildren
+  '/_unauth': typeof UnauthRouteRouteWithChildren
+  '/_auth/account': typeof AuthAccountRoute
+  '/_auth/tasks': typeof AuthTasksRoute
+  '/_unauth/Welcome': typeof UnauthWelcomeRoute
+  '/_unauth/forgotPassword': typeof UnauthForgotPasswordRoute
+  '/_unauth/login': typeof UnauthLoginRoute
+  '/_unauth/quickList': typeof UnauthQuickListRoute
+  '/_unauth/quickRegister': typeof UnauthQuickRegisterRoute
+  '/_unauth/register': typeof UnauthRegisterRouteWithChildren
+  '/_unauth/register/communicationPreferences': typeof UnauthRegisterCommunicationPreferencesRoute
+  '/_unauth/register/contract': typeof UnauthRegisterContractRoute
+  '/_unauth/register/displaySettings': typeof UnauthRegisterDisplaySettingsRoute
+  '/_unauth/register/personalInfo': typeof UnauthRegisterPersonalInfoRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
+    | ''
+    | '/account'
+    | '/tasks'
+    | '/Welcome'
     | '/forgotPassword'
     | '/login'
     | '/quickList'
     | '/quickRegister'
     | '/register'
-    | '/test'
     | '/register/communicationPreferences'
     | '/register/contract'
     | '/register/displaySettings'
     | '/register/personalInfo'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | ''
+    | '/account'
+    | '/tasks'
+    | '/Welcome'
     | '/forgotPassword'
     | '/login'
     | '/quickList'
     | '/quickRegister'
     | '/register'
-    | '/test'
     | '/register/communicationPreferences'
     | '/register/contract'
     | '/register/displaySettings'
     | '/register/personalInfo'
   id:
     | '__root__'
-    | '/'
-    | '/forgotPassword'
-    | '/login'
-    | '/quickList'
-    | '/quickRegister'
-    | '/register'
-    | '/test'
-    | '/register/communicationPreferences'
-    | '/register/contract'
-    | '/register/displaySettings'
-    | '/register/personalInfo'
+    | '/_auth'
+    | '/_unauth'
+    | '/_auth/account'
+    | '/_auth/tasks'
+    | '/_unauth/Welcome'
+    | '/_unauth/forgotPassword'
+    | '/_unauth/login'
+    | '/_unauth/quickList'
+    | '/_unauth/quickRegister'
+    | '/_unauth/register'
+    | '/_unauth/register/communicationPreferences'
+    | '/_unauth/register/contract'
+    | '/_unauth/register/displaySettings'
+    | '/_unauth/register/personalInfo'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
-  IndexLazyRoute: typeof IndexLazyRoute
-  ForgotPasswordRoute: typeof ForgotPasswordRoute
-  LoginRoute: typeof LoginRoute
-  QuickListRoute: typeof QuickListRoute
-  QuickRegisterRoute: typeof QuickRegisterRoute
-  RegisterRoute: typeof RegisterRouteWithChildren
-  TestRoute: typeof TestRoute
+  AuthRouteRoute: typeof AuthRouteRouteWithChildren
+  UnauthRouteRoute: typeof UnauthRouteRouteWithChildren
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexLazyRoute: IndexLazyRoute,
-  ForgotPasswordRoute: ForgotPasswordRoute,
-  LoginRoute: LoginRoute,
-  QuickListRoute: QuickListRoute,
-  QuickRegisterRoute: QuickRegisterRoute,
-  RegisterRoute: RegisterRouteWithChildren,
-  TestRoute: TestRoute,
+  AuthRouteRoute: AuthRouteRouteWithChildren,
+  UnauthRouteRoute: UnauthRouteRouteWithChildren,
 }
 
 export const routeTree = rootRoute
@@ -317,57 +396,81 @@ export const routeTree = rootRoute
     "__root__": {
       "filePath": "__root.tsx",
       "children": [
-        "/",
-        "/forgotPassword",
-        "/login",
-        "/quickList",
-        "/quickRegister",
-        "/register",
-        "/test"
+        "/_auth",
+        "/_unauth"
       ]
     },
-    "/": {
-      "filePath": "index.lazy.tsx"
-    },
-    "/forgotPassword": {
-      "filePath": "forgotPassword.tsx"
-    },
-    "/login": {
-      "filePath": "login.tsx"
-    },
-    "/quickList": {
-      "filePath": "quickList.tsx"
-    },
-    "/quickRegister": {
-      "filePath": "quickRegister.tsx"
-    },
-    "/register": {
-      "filePath": "register.tsx",
+    "/_auth": {
+      "filePath": "_auth/route.tsx",
       "children": [
-        "/register/communicationPreferences",
-        "/register/contract",
-        "/register/displaySettings",
-        "/register/personalInfo"
+        "/_auth/account",
+        "/_auth/tasks"
       ]
     },
-    "/test": {
-      "filePath": "test.tsx"
+    "/_unauth": {
+      "filePath": "_unauth/route.tsx",
+      "children": [
+        "/_unauth/Welcome",
+        "/_unauth/forgotPassword",
+        "/_unauth/login",
+        "/_unauth/quickList",
+        "/_unauth/quickRegister",
+        "/_unauth/register"
+      ]
     },
-    "/register/communicationPreferences": {
-      "filePath": "register/communicationPreferences.tsx",
-      "parent": "/register"
+    "/_auth/account": {
+      "filePath": "_auth/account.tsx",
+      "parent": "/_auth"
     },
-    "/register/contract": {
-      "filePath": "register/contract.tsx",
-      "parent": "/register"
+    "/_auth/tasks": {
+      "filePath": "_auth/tasks.tsx",
+      "parent": "/_auth"
     },
-    "/register/displaySettings": {
-      "filePath": "register/displaySettings.tsx",
-      "parent": "/register"
+    "/_unauth/Welcome": {
+      "filePath": "_unauth/Welcome.tsx",
+      "parent": "/_unauth"
     },
-    "/register/personalInfo": {
-      "filePath": "register/personalInfo.tsx",
-      "parent": "/register"
+    "/_unauth/forgotPassword": {
+      "filePath": "_unauth/forgotPassword.tsx",
+      "parent": "/_unauth"
+    },
+    "/_unauth/login": {
+      "filePath": "_unauth/login.tsx",
+      "parent": "/_unauth"
+    },
+    "/_unauth/quickList": {
+      "filePath": "_unauth/quickList.tsx",
+      "parent": "/_unauth"
+    },
+    "/_unauth/quickRegister": {
+      "filePath": "_unauth/quickRegister.tsx",
+      "parent": "/_unauth"
+    },
+    "/_unauth/register": {
+      "filePath": "_unauth/register.tsx",
+      "parent": "/_unauth",
+      "children": [
+        "/_unauth/register/communicationPreferences",
+        "/_unauth/register/contract",
+        "/_unauth/register/displaySettings",
+        "/_unauth/register/personalInfo"
+      ]
+    },
+    "/_unauth/register/communicationPreferences": {
+      "filePath": "_unauth/register/communicationPreferences.tsx",
+      "parent": "/_unauth/register"
+    },
+    "/_unauth/register/contract": {
+      "filePath": "_unauth/register/contract.tsx",
+      "parent": "/_unauth/register"
+    },
+    "/_unauth/register/displaySettings": {
+      "filePath": "_unauth/register/displaySettings.tsx",
+      "parent": "/_unauth/register"
+    },
+    "/_unauth/register/personalInfo": {
+      "filePath": "_unauth/register/personalInfo.tsx",
+      "parent": "/_unauth/register"
     }
   }
 }

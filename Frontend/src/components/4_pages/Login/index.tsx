@@ -8,8 +8,8 @@ const LoginPage = () => {
 	const login = useLoginForm();
 	return (
 		<div className="col-span-12">
-			<h1>Quick register</h1>
-			<p>The bare minimum of your personal details please.</p>
+			<h1>Login</h1>
+			<p>Go on. I dare you.</p>
 			<Panel className="mt-8 max-w-2xl">
 				<form
 					className="flex flex-col gap-6"
@@ -25,7 +25,7 @@ const LoginPage = () => {
 						label="Password"
 						name="password"
 						required
-						type="password"
+						type="text"
 					/>
 					<Button type="submit">Login</Button>
 				</form>

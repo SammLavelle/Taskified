@@ -15,7 +15,8 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins("http://localhost:3000") // your frontend dev server
             .AllowAnyHeader()
-            .AllowAnyMethod();
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 
@@ -43,7 +44,7 @@ var app = builder.Build();
 app.MapPost("/logout", async (SignInManager<IdentityUser> signInManager) =>
 {
     await signInManager.SignOutAsync().ConfigureAwait(false);
-}).RequireAuthorization(); // So that only authorized users can use this endpoint
+}).RequireAuthorization();
 
 app.UseCors();
 app.UseHttpsRedirection();

@@ -24,7 +24,7 @@ export const useRegisterForm = () => {
 				...prev,
 				"Successfully registered. Please log in",
 			]);
-			navigate({ to: "login" });
+			navigate({ to: "/login" });
 		},
 	});
 

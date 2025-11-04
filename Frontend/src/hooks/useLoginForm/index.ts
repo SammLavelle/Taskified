@@ -3,6 +3,7 @@ import { useContext, useState } from "react";
 import { NotificationContext } from "../../context";
 import { useNavigate } from "@tanstack/react-router";
 import postLogin from "../../api/postLogin";
+import { useAuth } from "../../auth";
 
 export interface User {
 	email: string;
@@ -13,15 +14,17 @@ export const useLoginForm = () => {
 	const [errors, setErrors] = useState("");
 	const [_, setNotification] = useContext(NotificationContext);
 	const navigate = useNavigate();
+	const auth = useAuth();
 
 	const loginMutation = useMutation({
 		mutationFn: (user: User) => postLogin(user),
 		onError: (error) => {
 			setErrors("Login failed. " + error.message);
 		},
-		onSuccess: () => {
+		onSuccess: (username) => {
+			auth.login(username);
 			setNotification((prev) => [...prev, "You logged in. What a pro."]);
-			//navigate({ to: "/quickList" });
+			navigate({ to: "/tasks" });
 		},
 	});
 

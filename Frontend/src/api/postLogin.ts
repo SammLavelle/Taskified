@@ -8,17 +8,20 @@ export default async function postLogin(user: User) {
 			"Content-Type": "application/json",
 		},
 		body: JSON.stringify(user),
+		credentials: "include",
 	});
+
+	console.log(response);
 
 	if (!response.ok) {
 		let errorMessage = "Incorrect username or password.";
 
 		const hiddenKeys = [""];
 
-		const errorData = await response.json();
+		const data = await response.json();
 
-		if (errorData.errors) {
-			const messages = Object.entries(errorData.errors)
+		if (data.errors) {
+			const messages = Object.entries(data.errors)
 				.filter(([key]) => !hiddenKeys.includes(key))
 				.flatMap(([, msgs]) => msgs)
 				.join("\n");
@@ -30,5 +33,5 @@ export default async function postLogin(user: User) {
 		throw new Error(errorMessage);
 	}
 
-	return;
+	return user.email;
 }
