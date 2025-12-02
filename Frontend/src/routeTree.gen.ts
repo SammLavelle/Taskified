@@ -13,6 +13,7 @@
 import { Route as rootRoute } from './routes/__root'
 import { Route as UnauthRouteImport } from './routes/_unauth/route'
 import { Route as AuthRouteImport } from './routes/_auth/route'
+import { Route as IndexImport } from './routes/index'
 import { Route as UnauthRegisterImport } from './routes/_unauth/register'
 import { Route as UnauthQuickRegisterImport } from './routes/_unauth/quickRegister'
 import { Route as UnauthQuickListImport } from './routes/_unauth/quickList'
@@ -35,6 +36,12 @@ const UnauthRouteRoute = UnauthRouteImport.update({
 
 const AuthRouteRoute = AuthRouteImport.update({
   id: '/_auth',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const IndexRoute = IndexImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -118,6 +125,13 @@ const UnauthRegisterCommunicationPreferencesRoute =
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexImport
+      parentRoute: typeof rootRoute
+    }
     '/_auth': {
       id: '/_auth'
       path: ''
@@ -277,6 +291,7 @@ const UnauthRouteRouteWithChildren = UnauthRouteRoute._addFileChildren(
 )
 
 export interface FileRoutesByFullPath {
+  '/': typeof IndexRoute
   '': typeof UnauthRouteRouteWithChildren
   '/account': typeof AuthAccountRoute
   '/tasks': typeof AuthTasksRoute
@@ -293,6 +308,7 @@ export interface FileRoutesByFullPath {
 }
 
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '': typeof UnauthRouteRouteWithChildren
   '/account': typeof AuthAccountRoute
   '/tasks': typeof AuthTasksRoute
@@ -310,6 +326,7 @@ export interface FileRoutesByTo {
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
+  '/': typeof IndexRoute
   '/_auth': typeof AuthRouteRouteWithChildren
   '/_unauth': typeof UnauthRouteRouteWithChildren
   '/_auth/account': typeof AuthAccountRoute
@@ -329,6 +346,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | ''
     | '/account'
     | '/tasks'
@@ -344,6 +362,7 @@ export interface FileRouteTypes {
     | '/register/personalInfo'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | ''
     | '/account'
     | '/tasks'
@@ -359,6 +378,7 @@ export interface FileRouteTypes {
     | '/register/personalInfo'
   id:
     | '__root__'
+    | '/'
     | '/_auth'
     | '/_unauth'
     | '/_auth/account'
@@ -377,11 +397,13 @@ export interface FileRouteTypes {
 }
 
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   AuthRouteRoute: typeof AuthRouteRouteWithChildren
   UnauthRouteRoute: typeof UnauthRouteRouteWithChildren
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   AuthRouteRoute: AuthRouteRouteWithChildren,
   UnauthRouteRoute: UnauthRouteRouteWithChildren,
 }
@@ -396,9 +418,13 @@ export const routeTree = rootRoute
     "__root__": {
       "filePath": "__root.tsx",
       "children": [
+        "/",
         "/_auth",
         "/_unauth"
       ]
+    },
+    "/": {
+      "filePath": "index.tsx"
     },
     "/_auth": {
       "filePath": "_auth/route.tsx",

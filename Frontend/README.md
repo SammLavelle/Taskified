@@ -1,54 +1,20 @@
-# React + TypeScript + Vite
+This project is a frankensteins monster of experimenting with concepts, and testing ideas. Some of them for the purposes of learning, some for the purpose of working out how to implement a new feature in an app I work on for work.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+I should have separated them out into different branches. But I didn't and now we're here and I'm going to live with it. I want to see where it goes. In a future experiment I'll try to structure it better. And document it. But lets just let this chaos grow.
 
-Currently, two official plugins are available:
+Some experiments included in this project:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- FRONTEND
+  -- Storybook
+  -- Viteest
+  -- Tailwind 4
+  -- Component structure\*
+  -- Tanstack Router
+- BACKEND
+  -- FastEndpoints
+  -- Microservice architecture / Event driven architecture
 
-## Expanding the ESLint configuration
+\*Component structure
+I am separating components out far more than is reasonable for an app of this size - an experiment in keeping hooks and logic seperate from stupid presentational components. For testing and tidiness. I also wanted to create more structure in how presentational components are created. Using a simplified version of atomic design to break them down and support the creation of composable and reusable components and improve manageability.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+None of these experiements are 'complete'. Unforunately I tend to get an experiment so far, then when I have worked out how it can be applied to my job I take the learning over there.

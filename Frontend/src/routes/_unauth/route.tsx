@@ -1,7 +1,13 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { AuthContext } from "../../auth";
 
 export const Route = createFileRoute("/_unauth")({
-	//TODO - add check for logged in user and redirect
+	beforeLoad: ({ context }) => {
+		const { auth } = context as { auth: AuthContext };
+		if (auth.isAuthenticated) {
+			throw redirect({ to: "/tasks" });
+		}
+	},
 	component: RouteComponent,
 });
 
