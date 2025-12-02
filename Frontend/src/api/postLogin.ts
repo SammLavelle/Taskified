@@ -11,8 +11,6 @@ export default async function postLogin(user: User) {
 		credentials: "include",
 	});
 
-	console.log(response);
-
 	if (!response.ok) {
 		let errorMessage = "Incorrect username or password.";
 
